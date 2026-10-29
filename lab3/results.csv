@@ -1,0 +1,9 @@
+Task,Model_Variant,Context_Len,Embed_Dim,Layers,Val_Loss,Params_M,Inference_Time_sec,Threshold,Accuracy_percent
+3. minigpt_v1,V1,64.0,128.0,4.0,5.238,,,,
+3. minigpt_v2,V2,128.0,256.0,6.0,4.429,,,,
+3. minigpt_v3,V3,256.0,384.0,6.0,3.979,,,,
+5. Zero-shot,xlm-roberta-large,,,,,559.9,0.13,0.0,80.0
+5. Zero-shot,mDeBERTa-v3-base,,,,,278.8,0.18,0.0,93.3
+5. Zero-shot,mDeBERTa-v3-base,,,,,278.8,,0.75,60.0
+5. Zero-shot,mDeBERTa-v3-base,,,,,278.8,,0.9,26.7
+5. Zero-shot,mDeBERTa-v3-base,,,,,278.8,,0.98,13.3
