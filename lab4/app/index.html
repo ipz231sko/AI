@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <h1>Day Planner</h1>
+        </div>
+        <div class="status-badge" id="serverStatus">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Перевірка Ollama...</span>
+        </div>
+    </header>
+
+    <div class="grid">
+        <!-- LEFT PANEL: Controls -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>Параметри дня</span>
+                <button class="chip" onclick="loadExample()">Приклад</button>
+            </div>
+
+            <div class="row-2 form-group">
+                <div>
+                    <label for="wakeTime">Пробудження</label>
+                    <input type="time" id="wakeTime" value="07:00">
+                </div>
+                <div>
+                    <label for="sleepTime">Час сну</label>
+                    <input type="time" id="sleepTime" value="23:00">
+                </div>
+            </div>
+
+            <div class="row-2 form-group">
+                <div>
+                    <label for="productivePeriod">Продуктивність</label>
+                    <select id="productivePeriod">
+                        <option value="morning">Ранок</option>
+                        <option value="afternoon">День</option>
+                        <option value="evening">Вечір</option>
+                        <option value="any" selected>Будь-коли</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="energyLevel">Рівень енергії</label>
+                    <select id="energyLevel">
+                        <option value="high">Високий</option>
+                        <option value="normal" selected>Нормальний</option>
+                        <option value="low">Низький</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reserveMinutes">Резерв вільного часу</label>
+                <select id="reserveMinutes">
+                    <option value="0">Без резерву</option>
+                    <option value="30" selected>30 хвилин</option>
+                    <option value="60">1 година</option>
+                    <option value="120">2 години</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tasksInput">Ваші плани (вільний текст)</label>
+                <textarea id="tasksInput" placeholder="Напр.: Зробити лабораторну з ШІ (~2 год), сходити в магазин. О 15:00 зустріч на годину."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="generateBtn" onclick="handleGenerate(false)">
+                Сформувати розклад
+            </button>
+
+            <div class="divider"></div>
+
+            <div class="replan-box">
+                <label for="replanInput" class="replan-label">Динамічне перепланування</label>
+                <input type="text" id="replanInput" placeholder="Напр.: Я виконала прибирання. Лабу переносимо.">
+                <button class="btn btn-secondary" id="replanBtn" onclick="handleGenerate(true)" disabled>
+                    Оновити розклад
+                </button>
+            </div>
+
+            <details class="tech-info">
+                <summary>Налаштування моделі</summary>
+                <div class="tech-info-content">
+                    <div>
+                        <label>Base URL</label>
+                        <input type="text" id="apiUrl" value="http://localhost:11434/v1/chat/completions" readonly>
+                    </div>
+                    <div>
+                        <label>Модель</label>
+                        <input type="text" id="modelName" value="qwen2.5:7b" readonly>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- RIGHT PANEL: Output -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>Ваш розклад</span>
+                <button class="chip" onclick="clearSchedule()">Очистити</button>
+            </div>
+
+            <div class="error-banner" id="errorBanner"></div>
+
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <span id="loaderText">AI обробляє дані...</span>
+            </div>
+
+            <div id="resultContainer" style="display: none;">
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-val" id="statScheduled">0 год</div>
+                        <div class="stat-label">Робота</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="statBreaks">0 хв</div>
+                        <div class="stat-label">Відпочинок</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="statFree">0 год</div>
+                        <div class="stat-label">Вільний час</div>
+                    </div>
+                </div>
+
+                <div class="advice-box" id="adviceBox" style="display: none;">
+                    <div class="advice-title">Коротка порада щодо навантаження:</div>
+                    <div class="advice-text" id="adviceText"></div>
+                </div>
+
+                <div class="timeline" id="timelineList"></div>
+
+                <div class="deferred-box" id="deferredBox" style="display: none;">
+                    <div class="deferred-title">Не помістилося в графік (брак часу):</div>
+                    <div id="deferredList"></div>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <p class="empty-title">План на день порожній</p>
+                <p class="empty-desc">Опишіть свій день зліва, і розумний алгоритм складе оптимальний розклад.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
