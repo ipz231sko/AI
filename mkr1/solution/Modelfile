@@ -1,0 +1,28 @@
+FROM ./qwen3-4b-planner-q4_k_m.gguf
+
+PARAMETER temperature 0
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+TEMPLATE """{{- if .Messages }}
+{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{{- end }}"""
+
+SYSTEM """Ти NLU-парсер для планувальника дня. Онови список задач за повідомленням користувача та поверни лише валідний JSON."""
